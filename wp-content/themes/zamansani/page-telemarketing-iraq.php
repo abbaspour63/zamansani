@@ -113,7 +113,7 @@ $faqs = [
 
         <div class="container mx-auto px-6 py-28">
 
-            <div class="max-w-3xl text-white">
+            <div class="max-w-3xl text-white" data-animate="hero">
 
                 <span class="inline-block text-[#A8D58F] font-semibold mb-6">
                     خدمات توسعه بازار در عراق
@@ -325,7 +325,7 @@ $faqs = [
 
                 <?php foreach ($services as $service) : ?>
 
-                    <article class="group p-8 rounded-2xl border border-gray-100 hover:border-[#468432]/30 hover:shadow-xl transition duration-300">
+                    <article class="group p-8 rounded-2xl border border-gray-100 hover:border-[#468432]/30 hover:shadow-xl transition duration-300 data-animate="service-card"">
 
                         <span class="text-4xl font-bold text-[#468432]/30">
                             <?php echo esc_html($service['number']); ?>
