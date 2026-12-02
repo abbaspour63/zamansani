@@ -5,11 +5,8 @@
  */
 
 defined('ABSPATH') || exit;
-
 get_header();
-
 $images = get_theme_file_uri('/assets/images/telemarketing');
-
 $contact_page = get_page_by_path('contact');
 $contact_url = $contact_page
     ? get_permalink($contact_page)
@@ -99,9 +96,9 @@ $faqs = [
 <main id="telemarketing-iraq" dir="rtl" class="overflow-hidden bg-white text-[#3D3D3D]">
 
     <!-- HERO -->
-    <section class="relative isolate min-h-[590px] flex items-center bg-[#3D3D3D]">
+    <section class="relative isolate min-h-[590px] flex items-center bg-[#3D3D3D] data-section="crm"">
 
-        <div class="absolute inset-0 -z-10">
+        <div class="absolute inset-0 -z-10 data-animate="crm" ">
             <img
                 src="<?php echo esc_url($images . '/hero.webp'); ?>"
                 alt="کارشناس بازاریابی تلفنی در حال ارتباط با مشتری"
@@ -232,7 +229,7 @@ $faqs = [
             <div class="grid md:grid-cols-2 gap-8">
 
                 <!-- IRAN -->
-                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 data-animate="country-card"">
 
                     <img
                         src="<?php echo esc_url($images . '/iran-office.webp'); ?>"
@@ -263,7 +260,7 @@ $faqs = [
 
 
                 <!-- BASRA -->
-                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100">
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 data-animate="country-card"">
 
                     <img
                         src="<?php echo esc_url($images . '/basra-office.webp'); ?>"
@@ -327,7 +324,7 @@ $faqs = [
 
                     <article class="group p-8 rounded-2xl border border-gray-100 hover:border-[#468432]/30 hover:shadow-xl transition duration-300 data-animate="service-card"">
 
-                        <span class="text-4xl font-bold text-[#468432]/30">
+                        <span class="text-4xl font-bold text-[#468432]/30 data-animate="process-step"">
                             <?php echo esc_html($service['number']); ?>
                         </span>
 
@@ -350,7 +347,7 @@ $faqs = [
 
 
     <!-- PROCESS -->
-    <section class="bg-[#3D3D3D] py-24 text-white">
+    <section class="bg-[#3D3D3D] py-24 text-white data-section="process" ">
 
         <div class="container mx-auto px-6">
 
