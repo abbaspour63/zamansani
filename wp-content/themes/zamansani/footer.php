@@ -1,6 +1,6 @@
 <?php $home = home_url('/'); ?>
-<footer dir="rtl" class="bg-[#F4F5F0] px-3 md:px-6 pt-4 pb-3">
 
+<footer dir="rtl" class="bg-[#F4F5F0] px-3 md:px-6 pt-4 pb-3">
 
     <!-- MAIN FOOTER -->
 
@@ -8,7 +8,7 @@
                     rounded-[28px] md:rounded-[48px]
                     bg-[#172019] text-white">
 
-        <div class="px-6 py-12 md:px-16 md:py-16">
+        <div class="px-6 py-12 md:px-16 md:py-16 ">
 
             <!-- Columns -->
             <div class="grid grid-cols-1 md:grid-cols-3

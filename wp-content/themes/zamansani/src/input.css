@@ -1,5 +1,4 @@
 @import "tailwindcss";
-
 /* Persian and Arabic font */
 @font-face {
     font-family: "Vazirmatn";
@@ -1031,7 +1030,7 @@ transition: all .35s ease;
         radial-gradient(circle at 20% 20%,
             rgba(70, 132, 50, 0.04),
             transparent 30%),
-        url('../images/iran-iraq.png');
+        url('../images/iran-iraq.webp');
 
     background-size: cover;
     background-position: center;

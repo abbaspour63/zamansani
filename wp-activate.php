@@ -65,7 +65,7 @@ if ( null === $result || ( is_wp_error( $result ) && 'invalid_key' === $result->
 nocache_headers();
 
 // Fix for page title.
-$wp_query->is_404 = false;
+//$wp_query->is_404 = false;
 
 /**
  * Fires before the Site Activation page is loaded.

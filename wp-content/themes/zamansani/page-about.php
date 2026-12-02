@@ -77,7 +77,7 @@ get_header();
         <div class="about-location__map">
             <img
                 src="<?php echo esc_url(
-                    get_theme_file_uri('/assets/images/basre-map (4).png')
+                    get_theme_file_uri('/assets/images/basre-iraq.webp')
                 ); ?>"
                 alt="نقشه عراق و موقعیت استان بصره"
                 loading="lazy"

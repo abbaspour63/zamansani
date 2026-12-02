@@ -15,6 +15,7 @@ define('ZS_VERSION', '1.0.0');
 define('ZS_PATH', plugin_dir_path(__FILE__));
 define('ZS_URL', plugin_dir_url(__FILE__));
 
+
 // Load plugin classes.
 require_once ZS_PATH . 'includes/class-activator.php';
 require_once ZS_PATH . 'includes/class-database.php';

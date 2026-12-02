@@ -125,12 +125,12 @@
                                     توسعه بازار در کشور عراق
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('/services/branding/')); ?>"
+                                <a href="<?php echo esc_url(home_url('/showroom-basre/')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     شوروم بصره
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('/services/digital-marketing/')); ?>"
+                                <a href="<?php echo esc_url(home_url('/telemarketing-iraq/')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     بازاریابی تلفنی در عراق
                                 </a>
@@ -228,7 +228,7 @@
             wp_nav_menu([
                 'theme_location' => 'primary',
                 'container'      => false,
-                'menu_class'     => 'flex flex-col gap-3 text-[#3D3D3D]',
+                'menu_class'  => 'flex flex-col gap-3 text-[#3D3D3D]',
                 'fallback_cb'    => 'wp_page_menu',
                 'depth'          => 2,
             ]);
