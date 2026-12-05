@@ -1,4 +1,3 @@
-
 <?php
 /**
  * Template Name: Basra Showroom
@@ -110,9 +109,9 @@ $contact_url  = $contact_page
                     <div class="absolute -bottom-5 -right-5 w-2/3 h-2/3 bg-[#468432]/10 rounded-2xl"></div>
 
                     <img
-                        src="<?php echo esc_url($showroom_images . '/interior-1.webp'); ?>"
+                        src="<?php echo esc_url($showroom_images . '/showroom-interitor -basre.webp'); ?>"
                         alt="فضای داخلی شوروم بصره"
-                        class="relative z-10 w-full h-[420px] object-cover rounded-2xl shadow-xl"
+                        class="relative z-10 w-full h-[4500px] object-cover rounded-2xl shadow-xl"
                         loading="lazy"
                     >
                 </div>
@@ -120,7 +119,6 @@ $contact_url  = $contact_page
             </div>
         </div>
     </section>
-
 
     <!-- BENEFITS -->
     <section class="bg-gray-50 py-24">
@@ -216,14 +214,14 @@ $contact_url  = $contact_page
                 <div class="grid grid-cols-2 gap-4">
 
                     <img
-                        src="<?php echo esc_url($showroom_images . '/interior-2.webp'); ?>"
+                        src="<?php echo esc_url($showroom_images . '/showroom-interitor -basre2.webp'); ?>"
                         alt="نمای داخلی شوروم"
                         class="w-full h-64 object-cover rounded-2xl"
                         loading="lazy"
                     >
 
                     <img
-                        src="<?php echo esc_url($showroom_images . '/products.webp'); ?>"
+                        src="<?php echo esc_url($showroom_images . '/showroombasre.webp'); ?>"
                         alt="محصولات قابل نمایش در شوروم"
                         class="w-full h-64 object-cover rounded-2xl mt-10"
                         loading="lazy"
@@ -281,7 +279,7 @@ $contact_url  = $contact_page
             <div class="grid md:grid-cols-3 gap-6">
 
                 <img
-                    src="<?php echo esc_url($showroom_images . '/interior-1.webp'); ?>"
+                    src="<?php echo esc_url($showroom_images . '/showroombasre.webp'); ?>"
                     alt="فضای شوروم بصره"
                     class="w-full h-80 object-cover rounded-2xl"
                     loading="lazy"

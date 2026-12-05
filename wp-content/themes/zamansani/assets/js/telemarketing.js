@@ -119,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 0.5,
             stagger: 0.12,
             scrollTrigger: {
-                trigger: "#telemarketing-iraq details",
+                trigger: "#telemarketing-iraq details:first-of-type",
                 start: "top 85%",
                 once: true
             }

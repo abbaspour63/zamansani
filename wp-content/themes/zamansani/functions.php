@@ -551,3 +551,35 @@ add_action('wp_enqueue_scripts', 'zamansani_process_scripts');
 
 
 // add_action('wp_enqueue_scripts', 'zamansani_process_scripts');                                                                                                                                                                  
+
+
+
+
+function zamansani_telemarketing_scripts() {
+
+    if (!is_page_template('page-telemarketing-iraq.php')) {
+        return;
+    }
+
+    $script_path = get_theme_file_path(
+        '/assets/js/telemarketing.js'
+    );
+
+    if (!file_exists($script_path)) {
+        return;
+    }
+
+    wp_enqueue_script(
+        'zs-telemarketing',
+        get_theme_file_uri('/assets/js/telemarketing.js'),
+        ['gsap', 'gsap-scrolltrigger'],
+        filemtime($script_path),
+        true
+    );
+}
+
+add_action(
+    'wp_enqueue_scripts',
+    'zamansani_telemarketing_scripts',
+    20
+);

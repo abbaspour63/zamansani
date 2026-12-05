@@ -135,12 +135,12 @@
                                     بازاریابی تلفنی در عراق
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('')); ?>"
+                                <a href="<?php echo esc_url(home_url('/digital-marketing/')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     دیجیتال مارکتینگ در عراق
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('/services/seo/')); ?>"
+                                <a href="<?php echo esc_url(home_url('')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     تحقیقات بازار در عراق
                                 </a>

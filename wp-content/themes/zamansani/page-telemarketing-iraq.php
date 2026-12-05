@@ -189,9 +189,9 @@ $faqs = [
                     <div class="absolute -bottom-5 -right-5 w-2/3 h-2/3 bg-[#468432]/10 rounded-2xl"></div>
 
                     <img
-                        src="<?php echo esc_url($images . '/customer-call.webp'); ?>"
+                        src="<?php echo esc_url($images . '/zamansani-telemarketing.webp'); ?>"
                         alt="ارتباط تلفنی با مشتریان بازار عراق"
-                        class="relative z-10 w-full h-[430px] object-cover rounded-2xl shadow-xl"
+                        class="relative z-10 w-full h-[450px] object-cover rounded-2xl shadow-xl"
                         loading="lazy"
                     >
 
@@ -232,7 +232,7 @@ $faqs = [
                 <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 data-animate="country-card"">
 
                     <img
-                        src="<?php echo esc_url($images . '/iran-office.webp'); ?>"
+                        src="<?php echo esc_url($images . '/Iran–Iraq Telecommunication Connection.webp'); ?>"
                         alt="فعالیت بازاریابی تلفنی در دفتر ایران"
                         class="w-full h-72 object-cover"
                         loading="lazy"
@@ -263,7 +263,7 @@ $faqs = [
                 <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 data-animate="country-card"">
 
                     <img
-                        src="<?php echo esc_url($images . '/basra-office.webp'); ?>"
+                        src="<?php echo esc_url($images . '/telephon-marketing.webp'); ?>"
                         alt="فعالیت تجاری و بازاریابی در دفتر بصره"
                         class="w-full h-72 object-cover"
                         loading="lazy"
@@ -456,7 +456,7 @@ $faqs = [
                 <div class="order-1 lg:order-2">
 
                     <img
-                        src="<?php echo esc_url($images . '/crm.webp'); ?>"
+                        src="<?php echo esc_url($images . '/Iran–Iraq Global Call Center Connection.webp'); ?>"
                         alt="مدیریت اطلاعات مشتریان و گزارش‌های بازاریابی"
                         class="w-full h-[430px] object-cover rounded-2xl shadow-xl"
                         loading="lazy"
