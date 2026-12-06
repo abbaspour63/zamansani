@@ -23,10 +23,10 @@
 define( 'DB_NAME', 'zamansani' );
 
 /** Database username */
-define( 'DB_USER', 'wp_user' );
+define( 'DB_USER', 'root' );
 
 /** Database password */
-define( 'DB_PASSWORD', 'toolkit@1363' );
+define( 'DB_PASSWORD', '' );
 
 /** Database hostname */
 define( 'DB_HOST', 'localhost' );
@@ -39,7 +39,7 @@ define( 'DB_COLLATE', '' );
 
 /**#@+
  * Authentication unique keys and salts.
- *
+
  * Change these to different unique phrases! You can generate these using
  * the {@link https://api.wordpress.org/secret-key/1.1/salt/ WordPress.org secret-key service}.
  *

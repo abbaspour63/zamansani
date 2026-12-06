@@ -12,10 +12,10 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
 <main id="digital-marketing" dir="rtl" class="overflow-hidden bg-white text-[#3D3D3D]">
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-[#26352B] text-white py-24 lg:py-32">
+    <section class="relative overflow-hidden bg-[#26352B] text-red py-24 lg:py-32">
 
         <div class="absolute inset-0 opacity-20">
-            <div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-[#468432] blur-3xl"></div>
+            <div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-[#468432] blur-5xl"></div>
           
         </div>
 
@@ -32,7 +32,7 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
                         <span class="text-[#8BC66C]">در بازار دیجیتال ایران و عراق</span>
                     </h1>
 
-                    <p class="text-gray-200 text-lg leading-9 mb-9 max-w-xl">
+                    <p class="text-black-500 text-lg leading-9 mb-9 max-w-xl">
                         با استفاده از بازاریابی دیجیتال، تولید محتوای تخصصی،
                         تبلیغات هدفمند و شناخت رفتار مشتریان، مسیر معرفی
                         محصولات و توسعه بازار در ایران و عراق را هموار می‌کنیم.
@@ -99,32 +99,32 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
                 <?php
                 $services = [
                     [
-                        'number' => '01',
+                        'number' => '',
                         'title' => 'مدیریت شبکه‌های اجتماعی',
                         'description' => 'مدیریت و توسعه حضور برند در شبکه‌های اجتماعی متناسب با مخاطبان ایران و عراق.'
                     ],
                     [
-                        'number' => '02',
+                        'number' => '',
                         'title' => 'تولید محتوای فارسی و عربی',
                         'description' => 'تولید محتوای متناسب با زبان، فرهنگ و نیازهای مخاطبان دو بازار.'
                     ],
                     [
-                        'number' => '03',
+                        'number' => '',
                         'title' => 'تبلیغات دیجیتال',
                         'description' => 'طراحی و اجرای کمپین‌های تبلیغاتی هدفمند برای معرفی محصولات و خدمات.'
                     ],
                     [
-                        'number' => '04',
+                        'number' => '',
                         'title' => 'سئو و بهینه‌سازی وب‌سایت',
                         'description' => 'بهبود حضور در موتورهای جستجو و افزایش دسترسی مشتریان بالقوه.'
                     ],
                     [
-                        'number' => '05',
+                        'number' => '',
                         'title' => 'بازاریابی محتوایی',
                         'description' => 'طراحی استراتژی محتوا برای افزایش آگاهی از برند و ایجاد اعتماد.'
                     ],
                     [
-                        'number' => '06',
+                        'number' => '',
                         'title' => 'تحلیل و ارزیابی دیجیتال',
                         'description' => 'بررسی عملکرد کمپین‌ها، رفتار مخاطبان و فرصت‌های رشد کسب‌وکار.'
                     ]
@@ -172,7 +172,7 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
 
                 <article class="rounded-3xl overflow-hidden bg-[#F5F8F3]">
                     <img
-                        src="<?php echo esc_url($images . '/iran-market.webp'); ?>"
+                        src="<?php echo esc_url($images . '/digital-marketing.webp'); ?>"
                         alt="بازاریابی دیجیتال در ایران"
                         class="w-full h-72 object-cover"
                     >

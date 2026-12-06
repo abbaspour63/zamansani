@@ -140,7 +140,7 @@
                                     دیجیتال مارکتینگ در عراق
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('')); ?>"
+                                <a href="<?php echo esc_url(home_url('market-research-iraq')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     تحقیقات بازار در عراق
                                 </a>
@@ -150,7 +150,7 @@
 
                     <!-- Portfolio Dropdown -->
                 
-                    <a href="<?php echo esc_url(home_url('/')); ?>"
+                    <a href="<?php echo esc_url(home_url('/pricing-basra-showroom')); ?>"
                         class="hover:text-[#468432] transition">
                        تعرفه
                     </a>
@@ -186,7 +186,7 @@
                                     درباره ما
                                 </a>
 
-                                <a href="<?php echo esc_url(home_url('/portfolio/branding/')); ?>"
+                                <a href="<?php echo esc_url(home_url('/contact-us/')); ?>"
                                     class="block px-4 py-3 rounded-lg hover:bg-green-50 hover:text-[#468432]">
                                     تماس با ما
                                 </a>
