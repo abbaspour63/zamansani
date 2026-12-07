@@ -1,5 +1,4 @@
 <?php
-
 /**
  * ZamanSani New Hero
  */
@@ -73,11 +72,11 @@
 
             <!-- Description -->
             <p class="mb-8 max-w-xl text-xl leading-9 text-gray-300">
-                پل ارتباطی کسب‌وکارها بین ایران و عراق؛
                 همراه شما در توسعه بازار، رشد برند و ایجاد فرصت‌های تجاری جدید.
             </p>
 
             <!-- Features -->
+                پل ارتباطی کسب‌وکارها بین ایران و عراق؛
             <div class="mb-10 grid grid-cols-2 gap-3 md:grid-cols-4">
 
                 <div class="rounded-xl border border-white/10 bg-white/5 p-4 text-center transition hover:bg-white/10">
@@ -103,23 +102,23 @@
             </div>
 
             <!-- Buttons -->
-            <div class="flex flex-wrap gap-4">
+            <!-- <div class="flex flex-wrap gap-4">
 
-                <a href="#contact"
+                <a href="/contact-us /"
                     class="rounded-full bg-[#468432] px-8 py-4 font-bold text-white transition hover:bg-green-600">
 
                     با ما در ارتباط باشید
 
                 </a>
 
-                <a href="#about"
+                <a href="/about/"
                     class="rounded-full border border-white/30 px-8 py-4 transition hover:bg-white/10">
 
                     معرفی گروه
 
                 </a>
 
-            </div>
+            </div> -->
 
             <!-- Social -->
             <div class="mt-10 flex items-center justify-start gap-4 text-sm text-gray-400">

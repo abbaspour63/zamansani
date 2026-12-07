@@ -106,12 +106,12 @@ $contact_url  = $contact_page
                 </div>
 
                 <div class="relative">
-                    <div class="absolute -bottom-5 -right-5 w-2/3 h-2/3 bg-[#468432]/10 rounded-2xl"></div>
+                    <div class="absolute -bottom-5 -right-5 w-2/3 h-2/3   h-2/4 bg-[#468432]/10 rounded-2xl"></div>
 
                     <img
                         src="<?php echo esc_url($showroom_images . '/showroom-interitor -basre.webp'); ?>"
                         alt="فضای داخلی شوروم بصره"
-                        class="relative z-10 w-full h-[4500px] object-cover rounded-2xl shadow-xl"
+                        class="relative z-10 w-full h-[500px]   object-cover     rounded-2xl shadow-xl"
                         loading="lazy"
                     >
                 </div>

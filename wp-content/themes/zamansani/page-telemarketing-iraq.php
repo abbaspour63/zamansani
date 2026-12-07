@@ -100,7 +100,7 @@ $faqs = [
 
         <div class="absolute inset-0 -z-10 data-animate="crm" ">
             <img
-                src="<?php echo esc_url($images . '/hero.webp'); ?>"
+                src="<?php echo esc_url($images . '/Iran–Iraq Global Telecom Collaboration.webp'); ?>"
                 alt="کارشناس بازاریابی تلفنی در حال ارتباط با مشتری"
                 class="w-full h-full object-cover opacity-40"
                 fetchpriority="high"
@@ -525,7 +525,7 @@ $faqs = [
         <div class="absolute inset-0 -z-10 opacity-15">
 
             <img
-                src="<?php echo esc_url($images . '/business-meeting.webp'); ?>"
+                src="<?php echo esc_url($images . '/Iran–Iraq Global Telecom Collaboration.webp'); ?>"
                 alt=""
                 class="w-full h-full object-cover"
                 loading="lazy"

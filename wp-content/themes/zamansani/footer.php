@@ -32,43 +32,7 @@
 
                     </p>
 
-                    <!-- Social -->
-                    <!-- <div class="flex gap-3 mt-7">
-
-                        <a href="#"
-                           aria-label="Instagram"
-                           class="w-10 h-10 rounded-full border
-                                  border-white/20 flex items-center
-                                  justify-center text-sm
-                                  hover:bg-[#468432] transition">
-
-                            
-                        </a>
-
-                        <a href="#"
-                           aria-label="LinkedIn"
-                           class="w-10 h-10 rounded-full border
-                                  border-white/20 flex items-center
-                                  justify-center text-sm
-                                  hover:bg-[#468432] transition">
-
-                            
-
-                        </a>
-
-                        <a href="#"
-                           aria-label="Telegram"
-                           class="w-10 h-10 rounded-full border
-                                  border-white/20 flex items-center
-                                  justify-center text-sm
-                                  hover:bg-[#468432] transition">
-
-                            
-
-                        </a>
-
-                    </div> -->
-
+          
                     <div class="flex gap-3 mt-7">
 
                         <!-- Instagram -->

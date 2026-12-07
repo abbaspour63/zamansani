@@ -1,6 +1,5 @@
 <?php get_header(); ?>
-<?php //include get_template_directory() . '/hero-3d.php'; 
-?>
+
 <?php include get_template_directory() . '/hero-new.php'; ?>
 <main>
 

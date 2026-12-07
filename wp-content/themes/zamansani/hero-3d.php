@@ -30,7 +30,7 @@
                     مشاهده خدمات
                 </a>
 
-                <a href="<?php echo esc_url(home_url('/contact/')); ?>"
+                <a href="<?php echo esc_url(home_url('/contact-us/')); ?>"
                     class="zs-hero-3d__btn zs-hero-3d__btn--outline">
                     درخواست مشاوره
                 </a>

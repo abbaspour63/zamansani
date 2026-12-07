@@ -1,4 +1,3 @@
-
 <section class="relative overflow-hidden bg-[#F7FAF5] py-20 lg:py-28" dir="rtl">
 
     <!-- Background decoration -->
