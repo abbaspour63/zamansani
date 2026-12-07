@@ -1,4 +1,3 @@
-
 <?php $home = home_url('/'); ?>
 
 <footer dir="rtl" class="bg-[#F4F5F0] px-3 md:px-6 pt-4 pb-3">
