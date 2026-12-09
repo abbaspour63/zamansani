@@ -45,7 +45,11 @@ $zs_menu = [
         'title' => 'تعرفه',
         'url'   => home_url('/pricing-basra-showroom/'),
     ],
-    
+     [
+         'title' => 'رویدادها',
+        'url'   => home_url('/pricing-basra-showroom/'),
+     ]
+    ,
     [
         'title' => 'درباره ما',
         'url'   => home_url('/about/'),
@@ -300,7 +304,8 @@ $zs_login_url = home_url('/login/');
         <!-- Mobile Footer -->
         <div class="mt-8 border-t border-gray-100 pt-5">
 
-            <p class="text-sm text-gray-500 leading-8">
+            <p class="text-sm text-gray-500
+             leading-8">
                 گروه بازاریابی زمان ثانی
                 <br>
                 پل ارتباطی ایران و عراق
