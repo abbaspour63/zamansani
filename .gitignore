@@ -1,1 +1,17 @@
-node_modules
+# Node
+node_modules/
+
+# WordPress configuration
+wp-config.php
+
+# Environment files
+.env
+.env.*
+
+# Logs
+*.log
+debug.log
+
+# Backups
+*.sql
+*.sql.gz
