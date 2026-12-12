@@ -505,32 +505,56 @@ function zamansani_process_career_application()
 function zamansani_process_scripts()
 {
 
-    // GSAP
-    wp_enqueue_script(
-        'gsap',
-        'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js',
-        array(),
-        '3.15.0',
-        true
-    );
+    // // GSAP
+    // wp_enqueue_script(
+    //     'gsap',
+    //     'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js',
+    //     array(),
+    //     '3.15.0',
+    //     true
+    // );
 
-    // ScrollTrigger
-    wp_enqueue_script(
-        'gsap-scrolltrigger',
-        'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js',
-        array('gsap'),
-        '3.15.0',
-        true
-    );
+    // // ScrollTrigger
+    // wp_enqueue_script(
+    //     'gsap-scrolltrigger',
+    //     'https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js',
+    //     array('gsap'),
+    //     '3.15.0',
+    //     true
+    // );
 
-    // Our Process Animation
-    wp_enqueue_script(
-        'our-process',
-        get_template_directory_uri() . '/assets/js/our-process.js',
-        array('gsap', 'gsap-scrolltrigger'),
-        filemtime(get_template_directory() . '/assets/js/our-process.js'),
-        true
-    );
+    // // Our Process Animation
+    // wp_enqueue_script(
+    //     'our-process',
+    //     get_template_directory_uri() . '/assets/js/our-process.js',
+    //     array('gsap', 'gsap-scrolltrigger'),
+    //     filemtime(get_template_directory() . '/assets/js/our-process.js'),
+    //     true
+    // );
+
+// GSAP - Local
+$gsap_path = get_template_directory() . '/assets/js/vendor/gsap/';
+$gsap_uri  = get_template_directory_uri() . '/assets/js/vendor/gsap/';
+
+wp_enqueue_script(
+    'gsap',
+    $gsap_uri . 'gsap.min.js',
+    array(),
+    filemtime($gsap_path . 'gsap.min.js'),
+    true
+);
+
+// ScrollTrigger - Local
+wp_enqueue_script(
+    'gsap-scrolltrigger',
+    $gsap_uri . 'ScrollTrigger.min.js',
+    array('gsap'),
+    filemtime($gsap_path . 'ScrollTrigger.min.js'),
+    true
+);
+
+
+
 
     // Services Cards Animation
     $services_js = get_template_directory()
