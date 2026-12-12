@@ -693,7 +693,7 @@ html:lang(en) textarea {
 
 /* Background */
 
-.zs-hero-new__background {
+/* .zs-hero-new__background {
     position: absolute;
     inset: 0;
     z-index: 0;
@@ -711,7 +711,7 @@ html:lang(en) textarea {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-}
+} */
 
 /* Main Layout */
 
@@ -1041,7 +1041,15 @@ html:lang(en) textarea {
     background-repeat: no-repeat;
 }
 
-
+/* Hero Background - Mobile Responsive */
+@media (max-width: 768px) {
+    #zs-hero-new .zs-hero-new__background {
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-color: #062b32;
+    }
+}
 
 .about-location {
     background: #f7f9f6;
@@ -3421,5 +3429,133 @@ html:lang(en) textarea {
     .zs-stand,
     .zs-level {
         transition: none;
+    }
+}
+@media (max-width: 768px) {
+    .zs-hero-new__image {
+        width: 115%;
+        max-width: none;
+        height: 130px;
+        transform: scale(1.2);
+        transform-origin: center;
+    }
+}
+
+
+
+#zs-gallery-track {
+    display: flex;
+    direction: ltr;
+    will-change: transform;
+}
+
+.zs-gallery-slide {
+    position: relative;
+    min-width: 100%;
+    overflow: hidden;
+}
+
+.zs-gallery-slide img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    will-change: transform;
+}
+
+@media (min-width: 640px) {
+    .zs-gallery-slide img {
+        height: 340px;
+    }
+}
+
+@media (min-width: 768px) {
+    .zs-gallery-slide img {
+        height: 460px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .zs-gallery-slide img {
+        height: 560px;
+    }
+}
+
+
+/* ZamanSani Showroom Gallery */
+
+#zs-gallery-stage {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+}
+
+@media (min-width: 640px) {
+    #zs-gallery-stage {
+        height: 380px;
+    }
+}
+
+@media (min-width: 768px) {
+    #zs-gallery-stage {
+        height: 480px;
+    }
+}
+
+@media (min-width: 1024px) {
+    #zs-gallery-stage {
+        height: 560px;
+    }
+}
+
+#zs-gallery-stage .zs-gallery-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#zs-gallery-stage .zs-gallery-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   ZamanSani Contact Map - Leaflet
+========================================= */
+
+@layer components {
+
+    #contact-maps .zs-map {
+        @apply w-full bg-gray-200;
+        height: 320px;
+        z-index: 1;
+    }
+
+    #contact-maps .leaflet-container {
+        font-family: inherit;
+        direction: ltr;
+    }
+
+    #contact-maps .leaflet-popup-content {
+        direction: rtl;
+        text-align: right;
+        line-height: 1.9;
+    }
+
+    #contact-maps .leaflet-control-attribution {
+        direction: ltr;
+    }
+
+    @media (max-width: 640px) {
+
+        #contact-maps .zs-map {
+            height: 280px;
+        }
+
     }
 }

@@ -12,7 +12,7 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
 <main id="digital-marketing" dir="rtl" class="overflow-hidden bg-white text-[#3D3D3D]">
 
     <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-[#26352B] text-red py-24 lg:py-32">
+    <section class="relative overflow-hidden bg-[#f8fffb] text-black py-24 lg:py-32">
 
         <div class="absolute inset-0 opacity-20">
             <div class="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-[#468432] blur-5xl"></div>
@@ -23,13 +23,13 @@ $images = get_template_directory_uri() . '/assets/images/digital-marketing';
             <div class="grid lg:grid-cols-2 gap-14 items-center">
 
                 <div>
-                    <span class="inline-block text-[#A5D58C] font-semibold mb-6">
+                    <span class="inline-block text-[#1d4b04] font-semibold mb-6">
                         خدمات دیجیتال مارکتینگ زمان ثانی
                     </span>
 
                     <h1 class="text-3xl md:text-5xl font-bold leading-relaxed mb-7">
                         توسعه کسب‌وکار شما
-                        <span class="text-[#8BC66C]">در بازار دیجیتال ایران و عراق</span>
+                        <span class="text-[#1e5202]">در بازار دیجیتال ایران و عراق</span>
                     </h1>
 
                     <p class="text-black-500 text-lg leading-9 mb-9 max-w-xl">

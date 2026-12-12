@@ -393,7 +393,7 @@ function zamansani_process_career_application()
     //     'tmp_dir'     => sys_get_temp_dir(),
     //     'tmp_writable' => is_writable(sys_get_temp_dir()),
     // ], true));
-    
+
 
     error_log('CAREER DEBUG: ' . print_r([
         'private_dir' => $private_dir,
@@ -502,7 +502,8 @@ function zamansani_process_career_application()
 //     );
 // }
 
-function zamansani_process_scripts() {
+function zamansani_process_scripts()
+{
 
     // GSAP
     wp_enqueue_script(
@@ -545,6 +546,37 @@ function zamansani_process_scripts() {
             true
         );
     }
+        // Showroom Gallery Slider
+    $gallery_js = get_theme_file_path(
+        '/assets/js/showroom-gallery.js'
+    );
+
+    if (file_exists($gallery_js)) {
+
+        wp_enqueue_script(
+            'zs-showroom-gallery',
+            get_theme_file_uri('/assets/js/showroom-gallery.js'),
+            array('gsap'),
+            filemtime($gallery_js),
+            true
+        );
+    }
+
+    // Showroom Gallery Slider
+    $gallery_js = get_theme_file_path(
+        '/assets/js/showroom-gallery.js'
+    );
+
+    if (file_exists($gallery_js)) {
+
+        wp_enqueue_script(
+            'zs-showroom-gallery',
+            get_theme_file_uri('/assets/js/showroom-gallery.js'),
+            array('gsap'),
+            filemtime($gallery_js),
+            true
+        );
+    }
 }
 
 add_action('wp_enqueue_scripts', 'zamansani_process_scripts');
@@ -555,7 +587,8 @@ add_action('wp_enqueue_scripts', 'zamansani_process_scripts');
 
 
 
-function zamansani_telemarketing_scripts() {
+function zamansani_telemarketing_scripts()
+{
 
     if (!is_page_template('page-telemarketing-iraq.php')) {
         return;
@@ -584,4 +617,55 @@ add_action(
     20
 );
 
+/**
+ * ZamanSani - Leaflet Contact Map
+ */
+function zamansani_contact_map_assets() {
 
+    // فقط صفحه تماس
+    if (!is_page_template('page-contact.php')) {
+        return;
+    }
+
+    $leaflet_path = get_theme_file_path('/assets/vendor/leaflet/');
+    $leaflet_uri  = get_theme_file_uri('/assets/vendor/leaflet/');
+
+    $css_file = $leaflet_path . 'leaflet.css';
+    $js_file  = $leaflet_path . 'leaflet.js';
+
+    // Leaflet CSS
+    if (file_exists($css_file)) {
+        wp_enqueue_style(
+            'zs-leaflet',
+            $leaflet_uri . 'leaflet.css',
+            [],
+            filemtime($css_file)
+        );
+    }
+
+    // Leaflet JS
+    if (file_exists($js_file)) {
+        wp_enqueue_script(
+            'zs-leaflet',
+            $leaflet_uri . 'leaflet.js',
+            [],
+            filemtime($js_file),
+            true
+        );
+    }
+
+     // Contact Map JS
+    $map_js = get_theme_file_path('/assets/js/contact-map.js');
+
+    if (file_exists($map_js)) {
+        wp_enqueue_script(
+            'zs-contact-map',
+            get_theme_file_uri('/assets/js/contact-map.js'),
+            ['zs-leaflet'],
+            filemtime($map_js),
+            true
+        );
+    }
+}
+
+add_action('wp_enqueue_scripts', 'zamansani_contact_map_assets', 20);

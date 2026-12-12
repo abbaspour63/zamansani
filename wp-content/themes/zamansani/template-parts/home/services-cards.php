@@ -8,39 +8,40 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+
 $services = [
     [
-        'number' => '',
         'title' => 'توسعه بازار در کشور عراق',
         'description' => 'ارائه راهکارهای تخصصی برای توسعه و رشد کسب‌وکار شما در بازارهای منطقه‌ای.',
+        'url' => home_url('/development-market/'),
     ],
     [
-        'number' => '',
         'title' => 'شوروم بصره',
         'description' => 'کمک به ورود، معرفی و گسترش محصولات شما در بازار عراق.',
+        'url' => home_url('/showroom-basre/'),
     ],
-    
     [
-        'number' => '',
         'title' => 'دیجیتال مارکتینگ در عراق',
         'description' => 'طراحی و اجرای راهکارهای بازاریابی برای افزایش شناخت برند شما.',
+        'url' => home_url('/telemarketing-iraq/'),
     ],
-     [
-        'number' => '',
+    [
         'title' => 'بازاریابی تلفنی در عراق',
         'description' => 'معرفی و نمایش حرفه‌ای محصولات در فضای نمایشگاهی زمان ثانی.',
+        'url' => home_url('/digital-marketing/'),
     ],
     [
-        'number' => '',
         'title' => 'تحقیقات بازار در عراق',
         'description' => 'ایجاد ارتباط مؤثر میان تولیدکنندگان، تأمین‌کنندگان و مشتریان.',
+        'url' => home_url('/market-research-iraq/'),
     ],
     [
-        'number' => '',
         'title' => 'پشتیبانی صادرات',
         'description' => 'همراهی در مسیر معرفی محصولات و توسعه فعالیت‌های صادراتی.',
+        'url' => home_url('/export-support/'),
     ],
 ];
+
 ?>
 
 <section class="zs-services pt-12 md:pt-16">
@@ -130,11 +131,11 @@ $services = [
                         <?php echo esc_html($service['description']); ?>
                     </p>
 
-                    <a href="#contact"
-                        class="zs-service-card__link">
-                        اطلاعات بیشتر
-                        <span aria-hidden="true">←</span>
-                    </a>
+                   <a href="<?php echo esc_url($service['url']); ?>"
+   class="zs-service-card__link">
+    اطلاعات بیشتر
+    <span aria-hidden="true">←</span>
+</a>
 
                 </div>
 

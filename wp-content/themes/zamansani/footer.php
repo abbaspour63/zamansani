@@ -83,10 +83,7 @@
                 <!-- LINKS -->
                 <div>
 
-                    <p class="text-white/40 text-sm mb-7">
-                        دسترسی سریع
-                    </p>
-
+                   
                     <div class="grid grid-cols-2 gap-y-6 text-sm">
 
                         <a href="<?php echo esc_url($home); ?>"
@@ -158,9 +155,9 @@
                         border-t border-white/10 pt-8">
 
                 <div class="text-center font-black
-                            text-[17vw] md:text-[14vw]
+                            text-[16vw] md:text-[14vw] 
                             leading-none tracking-tighter
-                            text-white/[0.035] select-none">
+                            text-white/[0.035] select-none whitespace-nowrap ">
 
                     ZAMAN SANI
 
@@ -174,7 +171,7 @@
                         justify-between gap-4 mt-8
                         text-xs text-white/40">
 
-                <span>
+                <span >
                     © <?php echo esc_html(date('Y')); ?> Zaman Sani
                 </span>
                
