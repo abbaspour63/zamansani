@@ -34,6 +34,21 @@ $gallery_images = [
         'title'       => 'فضای داخلی شوروم',
         'description' => 'محیط اختصاصی شوروم',
     ],
+    [
+        'image'       => '8.webp',
+        'title'       => 'فضای بیرونی شوروم',
+        'description' => 'محیط اختصاصی شوروم',
+    ],
+    [
+        'image'       => '9.webp',
+        'title'       => 'فضای بیرونی شوروم',
+        'description' => 'محیط اختصاصی شوروم',
+    ],
+     [
+        'image'       => '10.webp',
+        'title'       => 'فضای VIP',
+        'description' => '',
+    ],
 ];
 
 $gallery_base_url = get_template_directory_uri()
