@@ -532,27 +532,38 @@ function zamansani_process_scripts()
     //     true
     // );
 
-// GSAP - Local
-$gsap_path = get_template_directory() . '/assets/js/vendor/gsap/';
-$gsap_uri  = get_template_directory_uri() . '/assets/js/vendor/gsap/';
+    // GSAP - Local
+    $gsap_path = get_template_directory() . '/assets/js/vendor/gsap/';
+    $gsap_uri  = get_template_directory_uri() . '/assets/js/vendor/gsap/';
 
-wp_enqueue_script(
-    'gsap',
-    $gsap_uri . 'gsap.min.js',
-    array(),
-    filemtime($gsap_path . 'gsap.min.js'),
-    true
-);
+    wp_enqueue_script(
+        'gsap',
+        $gsap_uri . 'gsap.min.js',
+        array(),
+        filemtime($gsap_path . 'gsap.min.js'),
+        true
+    );
 
-// ScrollTrigger - Local
-wp_enqueue_script(
-    'gsap-scrolltrigger',
-    $gsap_uri . 'ScrollTrigger.min.js',
-    array('gsap'),
-    filemtime($gsap_path . 'ScrollTrigger.min.js'),
-    true
-);
+    // ScrollTrigger - Local
+    wp_enqueue_script(
+        'gsap-scrolltrigger',
+        $gsap_uri . 'ScrollTrigger.min.js',
+        array('gsap'),
+        filemtime($gsap_path . 'ScrollTrigger.min.js'),
+        true
+    );
+    // Our Process Animation
+    $process_js = get_theme_file_path('/assets/js/our-process.js');
 
+    if (file_exists($process_js)) {
+        wp_enqueue_script(
+            'zs-our-process',
+            get_theme_file_uri('/assets/js/our-process.js'),
+            array('gsap', 'gsap-scrolltrigger'),
+            filemtime($process_js),
+            true
+        );
+    }
 
 
 
@@ -570,7 +581,7 @@ wp_enqueue_script(
             true
         );
     }
-        // Showroom Gallery Slider
+    // Showroom Gallery Slider
     $gallery_js = get_theme_file_path(
         '/assets/js/showroom-gallery.js'
     );
@@ -644,7 +655,8 @@ add_action(
 /**
  * ZamanSani - Leaflet Contact Map
  */
-function zamansani_contact_map_assets() {
+function zamansani_contact_map_assets()
+{
 
     // فقط صفحه تماس
     if (!is_page_template('page-contact.php')) {
@@ -678,7 +690,7 @@ function zamansani_contact_map_assets() {
         );
     }
 
-     // Contact Map JS
+    // Contact Map JS
     $map_js = get_theme_file_path('/assets/js/contact-map.js');
 
     if (file_exists($map_js)) {
