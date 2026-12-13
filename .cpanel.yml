@@ -1,0 +1,10 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/zamansan/public_html
+    - /bin/cp -R wp-admin $DEPLOYPATH/
+    - /bin/cp -R wp-includes $DEPLOYPATH/
+    - /bin/cp -R wp-content $DEPLOYPATH/
+    - /bin/cp -f *.php $DEPLOYPATH/
+    - /bin/cp -f .htaccess $DEPLOYPATH/
+    
