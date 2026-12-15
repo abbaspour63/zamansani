@@ -5,11 +5,8 @@
  */
 
 defined('ABSPATH') || exit;
-
 get_header();
-
 $showroom_images = get_theme_file_uri('/assets/images/showroom');
-
 $contact_page = get_page_by_path('contact');
 $contact_url  = $contact_page
     ? get_permalink($contact_page)
@@ -119,7 +116,7 @@ $contact_url  = $contact_page
             </div>
         </div>
     </section>
-
+    
     <!-- BENEFITS -->
     <section class="bg-gray-50 py-24">
 

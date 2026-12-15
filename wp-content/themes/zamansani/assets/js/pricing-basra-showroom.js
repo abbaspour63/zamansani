@@ -185,12 +185,10 @@
         }
 
         const buttons = stand.querySelectorAll('.zs-level');
-
         const selectedBox = document.getElementById('zs-selected-levels');
         const monthlyTotal = document.getElementById('zs-monthly-total');
         const contractTotal = document.getElementById('zs-contract-total');
         const clearButton = document.getElementById('zs-clear-selection');
-
         if (!buttons.length || !selectedBox || !monthlyTotal ||
             !contractTotal || !clearButton) {
 

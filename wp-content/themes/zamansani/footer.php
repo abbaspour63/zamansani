@@ -141,7 +141,7 @@
                                   text-white/60
                                   hover:text-[#83B96A] transition">
 
-                        +98917123456
+                        +989177242498
 
                     </a>
 

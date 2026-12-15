@@ -3,7 +3,6 @@
  * ZamanSani New Hero
  */
 ?>
-
 <script>
     window.zsHeroImages = "<?php echo esc_url(
                                 get_theme_file_uri('/assets/images/')

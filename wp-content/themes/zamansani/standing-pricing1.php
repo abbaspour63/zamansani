@@ -12,7 +12,7 @@
             class="block w-full h-auto rounded-xl">
 
         <!-- نقاط قابل کلیک روی استند -->
-
+        >
         <?php
 
         $levels = [
