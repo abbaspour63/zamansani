@@ -1,4 +1,8 @@
 <?php
+/**
+ * Template Name: about-ZamanSani
+ * Template Post Type: page
+ */
 get_header();
 ?>
 <main id="about-us" class="about-us">

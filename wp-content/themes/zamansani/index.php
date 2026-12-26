@@ -1,5 +1,4 @@
 <?php get_header(); ?>
-
 <main class="max-w-7xl mx-auto px-6 py-12">
 
     <?php if (have_posts()) : ?>

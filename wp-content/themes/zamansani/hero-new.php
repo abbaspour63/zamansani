@@ -62,12 +62,10 @@
             <h1 class="mb-6 text-4xl font-black leading-relaxed md:text-5xl">
 
                 گروه بازاریابی زمان ثانی
-                <h2 class="mb-6 text-2xl text-[#55c747] font-black leading-relaxed md:text-2xl">
+            </h1>
+               <h2 class="mb-6 text-2xl text-[#55c747] font-black leading-relaxed md:text-2xl">
                                    International Marketing Group ZAMANSANI
                 </h2>
-
-
-            </h1>
 
             <!-- Description -->
             <p class="mb-8 max-w-xl text-xl leading-9 text-gray-300">

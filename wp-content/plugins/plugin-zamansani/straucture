@@ -1,0 +1,34 @@
+zamansani-admission/
+│
+├── composer.json
+├── composer.lock
+├── zamansani-admission.php
+├── uninstall.php
+├── README.md
+│
+└── src/
+    │
+    ├── Core/
+    │   ├── Bootstrap/
+    │   │   └── Plugin.php
+    │   │
+    │   ├── Container/
+    │   │   └── Container.php
+    │   │
+    │   ├── Logging/
+    │   │   └── Logger.php
+    │   │
+    │   └── Providers/
+    │       ├── ServiceProvider.php
+    │       └── CoreServiceProvider.php
+    │
+    └── Admission/
+        ├── Applicant/
+        ├── Application/
+        ├── Company/
+        ├── Contract/
+        ├── Document/
+        ├── Evaluation/
+        ├── Payment/
+        ├── Showroom/
+        └── Stand/

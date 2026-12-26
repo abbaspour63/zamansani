@@ -8,7 +8,6 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-
 $services = [
     [
         'title' => 'توسعه بازار در کشور عراق',
@@ -17,7 +16,7 @@ $services = [
     ],
     [
         'title' => 'شوروم بصره',
-        'description' => 'کمک به ورود، معرفی و گسترش محصولات شما در بازار عراق.',
+        'description' => 'کمک به ورود، \n معرفی و گسترش محصولات شما در بازار عراق.',
         'url' => home_url('/showroom-basre/'),
     ],
     [
@@ -72,7 +71,9 @@ $services = [
                                     ); ?>"
                             alt="<?php echo esc_attr($service['title']); ?>"
                             loading="lazy">
+                            
                     </div>
+                   
                 <?php endif; ?>
                 <?php if ($index === 2) : ?>
                     <div class="zs-service-card__art">
