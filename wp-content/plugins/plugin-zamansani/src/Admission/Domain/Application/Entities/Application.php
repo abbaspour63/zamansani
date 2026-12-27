@@ -56,6 +56,66 @@ $this->updatedAt = null;
     /**
      * Submit the application.
      */
+    /**
+     * Reconstitute an application from persistence.
+     */
+    public static function reconstitute(
+        int $id,
+        int $applicantId,
+        string $applicationNumber,
+        string $applicantRole,
+        string $status,
+        \DateTimeImmutable $createdAt,
+        ?\DateTimeImmutable $updatedAt,
+        ?\DateTimeImmutable $submittedAt
+    ): self {
+        if ($id <= 0 || $applicantId <= 0) {
+            throw new \InvalidArgumentException(
+                'Invalid application or applicant ID.'
+            );
+        }
+
+        if (!in_array($status, [
+            self::STATUS_DRAFT,
+            self::STATUS_SUBMITTED
+        ], true)) {
+            throw new \InvalidArgumentException(
+                'Invalid application status.'
+            );
+        }
+
+        if ($updatedAt !== null && $updatedAt < $createdAt) {
+            throw new \InvalidArgumentException(
+                'Update date cannot be earlier than creation date.'
+            );
+        }
+
+        if ($submittedAt !== null && $submittedAt < $createdAt) {
+            throw new \InvalidArgumentException(
+                'Submission date cannot be earlier than creation date.'
+            );
+        }
+
+        if (
+            $status === self::STATUS_SUBMITTED
+            && $submittedAt === null
+        ) {
+            throw new \InvalidArgumentException(
+                'Submitted application must have a submission date.'
+            );
+        }
+
+        $application = new self($applicantId, $createdAt);
+
+        $application->id = $id;
+        $application->applicationNumber = $applicationNumber;
+        $application->applicantRole = $applicantRole;
+        $application->status = $status;
+        $application->updatedAt = $updatedAt;
+        $application->submittedAt = $submittedAt;
+
+        return $application;
+    }
 
 public function submit(
     \DateTimeImmutable $submittedAt

@@ -1,4 +1,5 @@
-`<?php
+<?php
+
 require_once dirname(__DIR__, 5) . '/wp-load.php';
 use ZamanSani\Admission\Admission\Domain\Application\Entities\Application;
 
