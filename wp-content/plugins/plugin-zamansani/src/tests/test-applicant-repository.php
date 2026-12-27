@@ -1,13 +1,9 @@
 <?php
 require_once dirname(__DIR__, 5) . '/wp-load.php';
-
 defined('ABSPATH') || exit;
-
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
-
 use ZamanSani\Admission\Admission\Domain\Applicant\Entities\Applicant;
 use ZamanSani\Admission\Admission\Infrastructure\Persistence\WpdbApplicantRepository;
-
 global $wpdb;
 
 $passed = 0;

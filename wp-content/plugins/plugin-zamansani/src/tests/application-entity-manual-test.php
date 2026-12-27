@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use ZamanSani\Admission\Admission\Domain\Application\Entities\Application;

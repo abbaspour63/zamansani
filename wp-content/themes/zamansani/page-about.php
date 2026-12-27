@@ -53,7 +53,7 @@ get_header();
     </div>
 
 </section>
-
+ 
 <section class="about-location" dir="rtl">
     <div class="about-location__container">
 

@@ -1,7 +1,5 @@
 <?php
-
 namespace ZamanSani\Admission\Core\Database;
-
 defined('ABSPATH') || exit;
 
 final class DatabaseInstaller

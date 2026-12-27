@@ -1,8 +1,5 @@
 <?php
-
-
 namespace ZamanSani\Admission\Admission\Domain\Application\Repositories;
-
 use ZamanSani\Admission\Admission\Domain\Application\Entities\Application;
 
 defined('ABSPATH') || exit;

@@ -1,4 +1,5 @@
 <?php
+
 namespace ZamanSani\Admission\Admission\Infrastructure;
 
 use ZamanSani\Admission\Admission\Domain\Application\Entities\Application;
@@ -82,6 +83,13 @@ final class WpdbApplicationRepository implements ApplicationRepository
         );
 
         if ($exists === null) {
+            if ($this->wpdb->last_error !== '') {
+                throw new \RuntimeException(
+                    'Database error while checking application: ' .
+                        $this->wpdb->last_error
+                );
+            }
+
             throw new \RuntimeException(
                 'Application not found for update. ID: ' . $id
             );
@@ -130,6 +138,13 @@ final class WpdbApplicationRepository implements ApplicationRepository
         );
 
         if ($row === null) {
+            if ($this->wpdb->last_error !== '') {
+                throw new \RuntimeException(
+                    'Database error while finding application: ' .
+                        $this->wpdb->last_error
+                );
+            }
+
             return null;
         }
 

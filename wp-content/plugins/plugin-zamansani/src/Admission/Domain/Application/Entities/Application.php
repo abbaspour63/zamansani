@@ -1,8 +1,6 @@
 <?php
 namespace ZamanSani\Admission\Admission\Domain\Application\Entities;
-
 defined('ABSPATH') || exit;
-
 final class Application
 {
     private const STATUS_DRAFT = 'draft';
