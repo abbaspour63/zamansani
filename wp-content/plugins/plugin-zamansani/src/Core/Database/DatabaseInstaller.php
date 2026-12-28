@@ -1,5 +1,7 @@
 <?php
+
 namespace ZamanSani\Admission\Core\Database;
+
 defined('ABSPATH') || exit;
 
 final class DatabaseInstaller
@@ -7,7 +9,7 @@ final class DatabaseInstaller
     /**
      * Increase this version whenever the database schema changes.
      */
-    private const DB_VERSION = '2.0.0';
+    private const DB_VERSION = '2.1.0';
 
     private const DB_VERSION_OPTION = 'zs_admission_db_version';
 
@@ -16,6 +18,7 @@ final class DatabaseInstaller
      */
     public static function install(): void
     {
+        
         global $wpdb;
 
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -71,7 +74,7 @@ final class DatabaseInstaller
 
         $sqlStatements[] = "CREATE TABLE {$prefix}zs_applications (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-            application_number varchar(50) NOT NULL DEFAULT '',
+            application_number varchar(50)  DEFAULT NULL ,
             applicant_id bigint(20) unsigned NOT NULL DEFAULT 0,
             applicant_role varchar(30) NOT NULL DEFAULT '',
             status varchar(30) NOT NULL DEFAULT 'draft',
@@ -97,7 +100,7 @@ final class DatabaseInstaller
             updated_at datetime DEFAULT NULL,
             submitted_at datetime DEFAULT NULL,
             PRIMARY KEY  (id),
-            KEY application_number (application_number),
+            UNIQUE KEY application_number (application_number),
             KEY applicant_id (applicant_id),
             KEY status (status),
             KEY created_at (created_at)
@@ -221,6 +224,102 @@ final class DatabaseInstaller
         foreach ($sqlStatements as $sql) {
             dbDelta($sql);
         }
+        /*
+|--------------------------------------------------------------------------
+| Migrate Application Number
+|--------------------------------------------------------------------------
+*/
+
+        $applicationsTable = $prefix . 'zs_applications';
+
+        // 1. Make application_number nullable.
+        $result = $wpdb->query(
+            "ALTER TABLE `{$applicationsTable}`
+     MODIFY COLUMN `application_number` varchar(50) NULL DEFAULT NULL"
+        );
+
+        if ($result === false) {
+            error_log(
+                '[ZamanSani Admission] Failed to modify application_number: '
+                    . $wpdb->last_error
+            );
+            return;
+        }
+
+        // 2. Inspect current index.
+        $indexes = $wpdb->get_results(
+            "SHOW INDEX FROM `{$applicationsTable}`
+     WHERE Key_name = 'application_number'"
+        );
+
+        if (!is_array($indexes)) {
+            error_log(
+                '[ZamanSani Admission] Failed to inspect application_number index: '
+                    . $wpdb->last_error
+            );
+            return;
+        }
+
+        // 3. Check uniqueness.
+        $isUnique = (
+            !empty($indexes)
+            && (int) $indexes[0]->Non_unique === 0
+        );
+
+        // 4. Replace normal index with UNIQUE index.
+        if (!$isUnique) {
+
+            if (!empty($indexes)) {
+                $result = $wpdb->query(
+                    "ALTER TABLE `{$applicationsTable}`
+             DROP INDEX `application_number`"
+                );
+
+                if ($result === false) {
+                    error_log(
+                        '[ZamanSani Admission] Failed to drop old index: '
+                            . $wpdb->last_error
+                    );
+                    return;
+                }
+            }
+
+            $result = $wpdb->query(
+                "ALTER TABLE `{$applicationsTable}`
+         ADD UNIQUE KEY `application_number` (`application_number`)"
+            );
+
+            if ($result === false) {
+                error_log(
+                    '[ZamanSani Admission] Failed to create unique index: '
+                        . $wpdb->last_error
+                );
+                return;
+            }
+        }
+
+        // 5. Verify actual column definition.
+        $column = $wpdb->get_row(
+            "SHOW COLUMNS FROM `{$applicationsTable}`
+     LIKE 'application_number'"
+        );
+
+        $indexes = $wpdb->get_results(
+            "SHOW INDEX FROM `{$applicationsTable}`
+     WHERE Key_name = 'application_number'"
+        );
+
+        if (
+            !$column
+            || $column->Null !== 'YES'
+            || empty($indexes)
+            || (int) $indexes[0]->Non_unique !== 0
+        ) {
+            error_log(
+                '[ZamanSani Admission] Application number migration verification failed.'
+            );
+            return;
+        }
 
         /*
         |--------------------------------------------------------------------------
@@ -317,7 +416,7 @@ final class DatabaseInstaller
 
             error_log(
                 '[ZamanSani Admission] Database migration incomplete: '
-                . implode(' | ', $migrationErrors)
+                    . implode(' | ', $migrationErrors)
             );
 
             return;
@@ -330,11 +429,12 @@ final class DatabaseInstaller
         );
     }
 
-        /**
+    /**
      * Upgrade database when schema version changes.
      */
     public static function maybeUpgrade(): void
     {
+        
         $installedVersion = get_option(
             self::DB_VERSION_OPTION
         );
@@ -344,4 +444,3 @@ final class DatabaseInstaller
         }
     }
 }
-

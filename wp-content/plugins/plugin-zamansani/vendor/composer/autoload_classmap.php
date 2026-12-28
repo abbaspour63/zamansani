@@ -7,4 +7,18 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'ZamanSani\\Admission\\Admission\\Domain\\Applicant\\Entities\\Applicant' => $baseDir . '/src/Admission/Domain/Applicant/Entities/Applicant.php',
+    'ZamanSani\\Admission\\Admission\\Domain\\Applicant\\Repositories\\ApplicantRepository' => $baseDir . '/src/Admission/Domain/Applicant/Repositories/ApplicantRepository.php',
+    'ZamanSani\\Admission\\Admission\\Domain\\Application\\Entities\\Application' => $baseDir . '/src/Admission/Domain/Application/Entities/Application.php',
+    'ZamanSani\\Admission\\Admission\\Domain\\Application\\Repositories\\ApplicationRepository' => $baseDir . '/src/Admission/Domain/Application/Repositories/ApplicationRepository.php',
+    'ZamanSani\\Admission\\Admission\\Infrastructure\\Persistence\\WpdbApplicantRepository' => $baseDir . '/src/Admission/Infrastructure/Persistence/WpdbApplicantRepository.php',
+    'ZamanSani\\Admission\\Admission\\Infrastructure\\WpdbApplicationRepository' => $baseDir . '/src/Admission/Infrastructure/WpdbApplicationRepository.php',
+    'ZamanSani\\Admission\\Admission\\Providers\\AdmissionServiceProvider' => $baseDir . '/src/Admission/Providers/AdmissionServiceProvider.php',
+    'ZamanSani\\Admission\\Admission\\Services\\AdmissionService' => $baseDir . '/src/Admission/Services/AdmissionService.php',
+    'ZamanSani\\Admission\\Core\\Bootstrap\\Plugin' => $baseDir . '/src/Core/Bootstrap/Plugin.php',
+    'ZamanSani\\Admission\\Core\\Container\\Container' => $baseDir . '/src/Core/Container/Container.php',
+    'ZamanSani\\Admission\\Core\\Database\\DatabaseInstaller' => $baseDir . '/src/Core/Database/DatabaseInstaller.php',
+    'ZamanSani\\Admission\\Core\\Logging\\Logger' => $baseDir . '/src/Core/Logging/Logger.php',
+    'ZamanSani\\Admission\\Core\\Providers\\CoreServiceProvider' => $baseDir . '/src/Core/Providers/CoreServiceProvider.php',
+    'ZamanSani\\Admission\\Core\\Providers\\ServiceProvider' => $baseDir . '/src/Core/Providers/ServiceProvider.php',
 );

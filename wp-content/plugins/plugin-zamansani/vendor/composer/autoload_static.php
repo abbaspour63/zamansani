@@ -22,6 +22,20 @@ class ComposerStaticInit57b418829e8b01aaded2812ce7608685
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'ZamanSani\\Admission\\Admission\\Domain\\Applicant\\Entities\\Applicant' => __DIR__ . '/../..' . '/src/Admission/Domain/Applicant/Entities/Applicant.php',
+        'ZamanSani\\Admission\\Admission\\Domain\\Applicant\\Repositories\\ApplicantRepository' => __DIR__ . '/../..' . '/src/Admission/Domain/Applicant/Repositories/ApplicantRepository.php',
+        'ZamanSani\\Admission\\Admission\\Domain\\Application\\Entities\\Application' => __DIR__ . '/../..' . '/src/Admission/Domain/Application/Entities/Application.php',
+        'ZamanSani\\Admission\\Admission\\Domain\\Application\\Repositories\\ApplicationRepository' => __DIR__ . '/../..' . '/src/Admission/Domain/Application/Repositories/ApplicationRepository.php',
+        'ZamanSani\\Admission\\Admission\\Infrastructure\\Persistence\\WpdbApplicantRepository' => __DIR__ . '/../..' . '/src/Admission/Infrastructure/Persistence/WpdbApplicantRepository.php',
+        'ZamanSani\\Admission\\Admission\\Infrastructure\\WpdbApplicationRepository' => __DIR__ . '/../..' . '/src/Admission/Infrastructure/WpdbApplicationRepository.php',
+        'ZamanSani\\Admission\\Admission\\Providers\\AdmissionServiceProvider' => __DIR__ . '/../..' . '/src/Admission/Providers/AdmissionServiceProvider.php',
+        'ZamanSani\\Admission\\Admission\\Services\\AdmissionService' => __DIR__ . '/../..' . '/src/Admission/Services/AdmissionService.php',
+        'ZamanSani\\Admission\\Core\\Bootstrap\\Plugin' => __DIR__ . '/../..' . '/src/Core/Bootstrap/Plugin.php',
+        'ZamanSani\\Admission\\Core\\Container\\Container' => __DIR__ . '/../..' . '/src/Core/Container/Container.php',
+        'ZamanSani\\Admission\\Core\\Database\\DatabaseInstaller' => __DIR__ . '/../..' . '/src/Core/Database/DatabaseInstaller.php',
+        'ZamanSani\\Admission\\Core\\Logging\\Logger' => __DIR__ . '/../..' . '/src/Core/Logging/Logger.php',
+        'ZamanSani\\Admission\\Core\\Providers\\CoreServiceProvider' => __DIR__ . '/../..' . '/src/Core/Providers/CoreServiceProvider.php',
+        'ZamanSani\\Admission\\Core\\Providers\\ServiceProvider' => __DIR__ . '/../..' . '/src/Core/Providers/ServiceProvider.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
