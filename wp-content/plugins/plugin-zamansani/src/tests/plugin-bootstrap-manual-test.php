@@ -1,15 +1,10 @@
 <?php
-
 declare(strict_types=1);
-
 defined('ABSPATH') || define('ABSPATH', dirname(__DIR__, 2) . '/');
-
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
-
 use ZamanSani\Admission\Core\Bootstrap\Plugin;
 use ZamanSani\Admission\Core\Container\Container;
 use ZamanSani\Admission\Core\Providers\ServiceProvider;
-
 class TestServiceProvider implements ServiceProvider
 {
     public array $events = [];
@@ -24,6 +19,7 @@ class TestServiceProvider implements ServiceProvider
         $this->events[] = 'boot';
     }
 }
+
 class OrderedTestServiceProvider implements ServiceProvider
 {
     public static array $timeline = [];

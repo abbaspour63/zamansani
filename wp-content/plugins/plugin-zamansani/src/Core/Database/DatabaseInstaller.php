@@ -9,7 +9,7 @@ final class DatabaseInstaller
     /**
      * Increase this version whenever the database schema changes.
      */
-    private const DB_VERSION = '2.1.0';
+    private const DB_VERSION = '2.2.0';
 
     private const DB_VERSION_OPTION = 'zs_admission_db_version';
 
@@ -215,6 +215,56 @@ final class DatabaseInstaller
             KEY decision (decision)
         ) ENGINE=InnoDB {$charsetCollate};";
 
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | 8. Contracts
+        |--------------------------------------------------------------------------
+        */
+
+        $sqlStatements[] = "CREATE TABLE {$prefix}zs_contracts (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            application_id bigint(20) unsigned NOT NULL,
+            contract_number varchar(50) NOT NULL DEFAULT '',
+            status varchar(30) NOT NULL DEFAULT 'draft',
+            contract_version varchar(20) NOT NULL DEFAULT '1.0',
+            contract_content longtext NULL,
+            contract_hash char(64) NOT NULL DEFAULT '',
+            created_at datetime NOT NULL,
+            sent_at datetime DEFAULT NULL,
+            completed_at datetime DEFAULT NULL,
+            updated_at datetime DEFAULT NULL,
+            PRIMARY KEY  (id),
+            UNIQUE KEY contract_number (contract_number),
+            KEY application_id (application_id),
+            KEY status (status)
+        ) ENGINE=InnoDB {$charsetCollate};";
+
+        /*
+        |--------------------------------------------------------------------------
+        | 9. Contract Signatures
+        |--------------------------------------------------------------------------
+        */
+
+        $sqlStatements[] = "CREATE TABLE {$prefix}zs_contract_signatures (
+            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+            contract_id bigint(20) unsigned NOT NULL,
+            party_role varchar(30) NOT NULL,
+            signer_name varchar(190) NOT NULL DEFAULT '',
+            signer_identity varchar(50) NOT NULL DEFAULT '',
+            signature_storage_key varchar(255) NOT NULL DEFAULT '',
+            signed_at datetime NOT NULL,
+            contract_version varchar(20) NOT NULL DEFAULT '1.0',
+            contract_hash char(64) NOT NULL DEFAULT '',
+            ip_address varchar(45) NOT NULL DEFAULT '',
+            user_agent varchar(255) NOT NULL DEFAULT '',
+            PRIMARY KEY  (id),
+            KEY contract_id (contract_id),
+            KEY party_role (party_role),
+            KEY signed_at (signed_at)
+        ) ENGINE=InnoDB {$charsetCollate};";
+
         /*
         |--------------------------------------------------------------------------
         | Execute Database Migrations
@@ -381,6 +431,32 @@ final class DatabaseInstaller
                 'application_id',
                 'evaluation_status',
                 'decision',
+            ],
+                        $prefix . 'zs_contracts' => [
+                'id',
+                'application_id',
+                'contract_number',
+                'status',
+                'contract_version',
+                'contract_content',
+                'contract_hash',
+                'created_at',
+                'sent_at',
+                'completed_at',
+            ],
+
+            $prefix . 'zs_contract_signatures' => [
+                'id',
+                'contract_id',
+                'party_role',
+                'signer_name',
+                'signer_identity',
+                'signature_storage_key',
+                'signed_at',
+                'contract_version',
+                'contract_hash',
+                'ip_address',
+                'user_agent',
             ],
         ];
 
