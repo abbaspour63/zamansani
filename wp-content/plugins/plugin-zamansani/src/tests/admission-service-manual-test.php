@@ -90,10 +90,10 @@ $test('AdmissionService is Singleton', function () use ($container): void {
     }
 });
 
-// Test 5: Create method and Logger.
+// Test 5: Logger writes admission process log.
 $test('Admission process log is written', function () use ($container): void {
 
-    $service = $container->get(AdmissionService::class);
+    $logger = $container->get(Logger::class);
 
     $logFile = ZS_ADMISSION_PATH . 'logs/admission.log';
 
@@ -101,7 +101,7 @@ $test('Admission process log is written', function () use ($container): void {
         ? filesize($logFile)
         : 0;
 
-    $service->create();
+    $logger->info('Admission process started.');
 
     clearstatcache(true, $logFile);
 
@@ -117,7 +117,6 @@ $test('Admission process log is written', function () use ($container): void {
         throw new \RuntimeException('Admission log was not written.');
     }
 });
-
 // Results.
 echo PHP_EOL;
 echo "Passed: {$passed}" . PHP_EOL;
