@@ -22,6 +22,7 @@ function testApplicationRepository(string $name, callable $test): void
     } catch (Throwable $e) {
         $failed++;
         echo "[FAIL] {$name}: {$e->getMessage()}\n";
+
     }
 }
 

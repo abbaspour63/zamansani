@@ -1,7 +1,5 @@
 <?php
-
 namespace ZamanSani\Admission\Core\Database;
-
 defined('ABSPATH') || exit;
 
 final class DatabaseInstaller
@@ -9,7 +7,7 @@ final class DatabaseInstaller
     /**
      * Increase this version whenever the database schema changes.
      */
-    private const DB_VERSION = '2.2.0';
+    private const DB_VERSION = '2.3.0';
 
     private const DB_VERSION_OPTION = 'zs_admission_db_version';
 
@@ -20,12 +18,12 @@ final class DatabaseInstaller
     {
         
         global $wpdb;
-
+        
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
         $charsetCollate = $wpdb->get_charset_collate();
         $prefix = $wpdb->prefix;
-
+        
         $sqlStatements = [];
 
         /*
@@ -226,7 +224,7 @@ final class DatabaseInstaller
         $sqlStatements[] = "CREATE TABLE {$prefix}zs_contracts (
             id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
             application_id bigint(20) unsigned NOT NULL,
-            contract_number varchar(50) NOT NULL DEFAULT '',
+            contract_number varchar(50) DEFAULT NULL,
             status varchar(30) NOT NULL DEFAULT 'draft',
             contract_version varchar(20) NOT NULL DEFAULT '1.0',
             contract_content longtext NULL,
@@ -273,6 +271,31 @@ final class DatabaseInstaller
 
         foreach ($sqlStatements as $sql) {
             dbDelta($sql);
+        }
+        // Migration 2.3.0: Allow multiple draft contracts without a contract number.
+        $contractTable = $prefix . 'zs_contracts';
+
+        $contractNumberColumn = $wpdb->get_row(
+            "SHOW COLUMNS FROM `{$contractTable}` LIKE 'contract_number'"
+        );
+
+        if (
+            $contractNumberColumn &&
+            $contractNumberColumn->Null === 'NO'
+        ) {
+            $alterResult = $wpdb->query(
+                "ALTER TABLE `{$contractTable}`
+         MODIFY contract_number varchar(50) DEFAULT NULL"
+            );
+
+            if ($alterResult === false) {
+                error_log(
+                    '[ZamanSani Admission] Failed to migrate contract_number: '
+                    . $wpdb->last_error
+                );
+
+                return;
+            }
         }
         /*
 |--------------------------------------------------------------------------

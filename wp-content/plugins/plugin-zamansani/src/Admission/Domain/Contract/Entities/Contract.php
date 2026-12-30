@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 namespace ZamanSani\Admission\Admission\Domain\Contract\Entities;
 
 defined('ABSPATH') || exit;
@@ -15,7 +16,7 @@ final class Contract
 
     private ?int $id;
     private int $applicationId;
-    private string $contractNumber;
+    private ?string $contractNumber;
     private string $status;
     private string $contractVersion;
     private string $contractContent;
@@ -28,7 +29,7 @@ final class Contract
     private function __construct(
         ?int $id,
         int $applicationId,
-        string $contractNumber,
+        ?string $contractNumber,
         string $status,
         string $contractVersion,
         string $contractContent,
@@ -91,7 +92,7 @@ final class Contract
         return new self(
             null,
             $applicationId,
-            '',
+            null,
             self::STATUS_DRAFT,
             $contractVersion,
             $contractContent,
@@ -106,7 +107,7 @@ final class Contract
     public static function reconstitute(
         int $id,
         int $applicationId,
-        string $contractNumber,
+        ?string $contractNumber,
         string $status,
         string $contractVersion,
         string $contractContent,
@@ -151,7 +152,11 @@ final class Contract
 
     public function send(string $sentAt): void
     {
-        if ($this->status !== self::STATUS_DRAFT || $this->contractNumber === '') {
+        if (
+            $this->status !== self::STATUS_DRAFT ||
+            $this->contractNumber === null ||
+            $this->contractNumber === ''
+        ) {
             throw new \LogicException('Only a numbered draft contract can be sent.');
         }
 
@@ -208,7 +213,7 @@ final class Contract
         return $this->applicationId;
     }
 
-    public function getContractNumber(): string
+    public function getContractNumber(): ?string
     {
         return $this->contractNumber;
     }
@@ -252,8 +257,4 @@ final class Contract
     {
         return $this->updatedAt;
     }
-    // public function getup():?string
-    // {
-    //     return $this->$_COOKIE;
-    // }
 }
