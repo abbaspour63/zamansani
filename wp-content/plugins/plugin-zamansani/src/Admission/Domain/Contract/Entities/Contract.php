@@ -1,8 +1,6 @@
-
 <?php
 
 declare(strict_types=1);
-
 namespace ZamanSani\Admission\Admission\Domain\Contract\Entities;
 
 defined('ABSPATH') || exit;
@@ -254,4 +252,8 @@ final class Contract
     {
         return $this->updatedAt;
     }
+    // public function getup():?string
+    // {
+    //     return $this->$_COOKIE;
+    // }
 }
